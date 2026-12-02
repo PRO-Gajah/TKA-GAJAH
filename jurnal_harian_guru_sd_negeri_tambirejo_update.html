@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jurnal Harian Guru - SD Negeri Tambirejo</title>
+<style>
+:root{--navy:#173b65;--blue:#2463a6;--light:#eef4fb;--gold:#f0b84b;--ink:#203044;--muted:#68788c;--line:#dce5ef;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(120deg,#15385f,#286ba8);color:white;padding:28px max(20px,calc((100% - 1180px)/2));}
+.brand{display:flex;gap:16px;align-items:center}.crest{width:58px;height:58px;border:2px solid #ffffff88;border-radius:15px;display:grid;place-items:center;font-size:27px;background:#ffffff16}
+h1{font-size:clamp(22px,4vw,31px);margin:0 0 3px}.subtitle{opacity:.85}.header-meta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}.pill{background:#ffffff1c;border:1px solid #ffffff40;border-radius:30px;padding:6px 12px;font-size:13px}
+main{max-width:1180px;margin:24px auto;padding:0 18px 50px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tab{border:1px solid var(--line);background:white;color:var(--navy);padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:650}.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:0 5px 18px #173b650a;margin-bottom:18px}.panel h2{font-size:19px;margin:0 0 16px;color:var(--navy)}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.field{grid-column:span 4;min-width:0}.field.wide{grid-column:span 6}.field.full{grid-column:1/-1}.field.third{grid-column:span 3}label{display:block;font-weight:650;font-size:13px;margin:0 0 6px;color:#43546a}input,select,textarea{width:100%;border:1px solid #cdd8e5;border-radius:9px;padding:10px 11px;font:inherit;color:var(--ink);background:#fff}textarea{min-height:88px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid #2463a622;border-color:var(--blue)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer;background:var(--blue);color:white}.btn.secondary{background:#eaf1f8;color:var(--navy)}.btn.gold{background:#e9ad35;color:#2d260f}.btn.danger{background:#fff0f0;color:#a52b2b}.btn.small{padding:6px 10px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:15px}.stat b{display:block;font-size:25px;color:var(--navy)}.stat span{font-size:13px;color:var(--muted)}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:760px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#5b6b7e;background:#f7f9fc}td{font-size:14px}.muted{color:var(--muted)}.empty{text-align:center;padding:28px;color:var(--muted)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:15px}.toolbar .field{flex:1;min-width:180px}.teacher-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.teacher{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;gap:9px;align-items:center}.teacher input{padding:8px}.teacher .num{color:var(--muted);font-size:12px;min-width:22px}.notice{background:#fff8e8;border:1px solid #f3dfae;color:#70551b;padding:11px 13px;border-radius:9px;font-size:13px;margin-bottom:15px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px}
+@media(max-width:760px){.field,.field.wide,.field.third{grid-column:1/-1}.teacher-list{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.panel{padding:16px}.brand{align-items:flex-start}}
+@media print{body{background:white}header{padding:16px;background:#fff!important;color:#173b65;border-bottom:2px solid #173b65}.header-meta,.tabs,.no-print,footer{display:none!important}main{margin:10px auto;padding:0}.panel,.stat{box-shadow:none;border:0;padding:8px}.panel h2{margin-bottom:8px}.table-wrap{overflow:visible}table{min-width:0;font-size:11px}th,td{padding:6px}.stats{margin:0}.print-only{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="crest">📘</div><div><h1>Jurnal Harian Guru</h1><div class="subtitle">SD Negeri Tambirejo</div></div></div>
+ <div class="header-meta"><span class="pill">📚 Administrasi Pembelajaran</span><span class="pill">👩‍🏫 Maksimal 15 Guru</span><span class="pill" id="todayLabel"></span></div>
+</header>
+<main>
+ <div class="tabs no-print">
+  <button class="tab active" data-tab="entry">✍️ Isi Jurnal</button>
+  <button class="tab" data-tab="records">📋 Data Jurnal</button>
+  <button class="tab" data-tab="teachers">👥 Data Guru</button>
+ </div>
+ <section id="entry">
+  <div class="stats">
+   <div class="stat"><b id="countToday">0</b><span>Jurnal hari ini</span></div>
+   <div class="stat"><b id="countAll">0</b><span>Total jurnal tersimpan</span></div>
+   <div class="stat"><b id="countTeachers">15</b><span>Slot guru tersedia</span></div>
+  </div>
+  <div class="panel">
+   <h2 id="formTitle">Formulir Jurnal Harian</h2>
+   <div class="notice">Isi kegiatan pembelajaran setiap hari. Data tersimpan otomatis di browser/perangkat yang digunakan dan dapat dicetak atau diekspor.</div>
+   <form id="journalForm">
+    <input type="hidden" id="editId">
+    <div class="grid">
+     <div class="field wide"><label for="teacher">Nama Guru *</label><select id="teacher" required></select></div>
+     <div class="field third"><label for="date">Tanggal *</label><input type="date" id="date" required></div>
+     <div class="field third"><label for="className">Kelas *</label><select id="className" required><option value="">Pilih kelas</option><option>Kelas 1</option><option>Kelas 2</option><option>Kelas 3</option><option>Kelas 4</option><option>Kelas 5</option><option>Kelas 6</option><option>Lainnya</option></select></div>
+     <div class="field third"><label for="subject">Mata Pelajaran *</label><input id="subject" required placeholder="Contoh: Matematika"></div>
+     <div class="field third"><label for="startTime">Jam Mulai</label><input type="time" id="startTime"></div>
+     <div class="field third"><label for="endTime">Jam Selesai</label><input type="time" id="endTime"></div>
+     <div class="field third"><label for="attendance">Kehadiran Siswa</label><input id="attendance" placeholder="Hadir 25, izin 1"></div>
+     <div class="field full"><label for="material">Materi / Tujuan Pembelajaran *</label><textarea id="material" required placeholder="Tuliskan materi atau tujuan pembelajaran hari ini..."></textarea></div>
+     <div class="field full"><label for="activity">Uraian Kegiatan Pembelajaran *</label><textarea id="activity" required placeholder="Pendahuluan, kegiatan inti, dan penutup..."></textarea></div>
+     <div class="field full"><label for="reflection">Refleksi / Catatan / Tindak Lanjut</label><textarea id="reflection" placeholder="Kendala, hasil pembelajaran, dan rencana tindak lanjut..."></textarea></div>
+    </div>
+    <div class="actions"><button class="btn" type="submit" id="saveBtn">💾 Simpan Jurnal</button><button class="btn secondary" type="reset" id="resetBtn">Bersihkan Form</button><button class="btn gold" type="button" onclick="window.print()">🖨️ Cetak</button></div>
+   </form>
+  </div>
+ </section>
+ <section id="records" hidden>
+  <div class="panel">
+   <h2>Rekap Jurnal Harian</h2>
+   <div class="toolbar no-print">
+    <div class="field"><label>Filter tanggal</label><input type="date" id="filterDate"></div>
+    <div class="field"><label>Filter guru</label><select id="filterTeacher"><option value="">Semua guru</option></select></div>
+    <div class="field"><label>Cari kelas / mapel</label><input id="filterSearch" placeholder="Ketik kata kunci..."></div>
+    <button class="btn secondary" id="clearFilters">Reset Filter</button>
+   </div>
+   <div class="actions no-print" style="margin:0 0 14px"><button class="btn" id="exportCsv">⬇️ Ekspor CSV</button><button class="btn gold" onclick="window.print()">🖨️ Cetak Rekap</button></div>
+   <div class="table-wrap"><table><thead><tr><th>No.</th><th>Tanggal</th><th>Guru</th><th>Kelas / Mapel</th><th>Waktu</th><th>Materi & Kegiatan</th><th class="no-print">Aksi</th></tr></thead><tbody id="journalRows"></tbody></table></div>
+   <div id="recordEmpty" class="empty">Belum ada jurnal yang tersimpan.</div>
+  </div>
+ </section>
+ <section id="teachers" hidden>
+  <div class="panel">
+   <h2>Pengaturan Data Guru</h2>
+   <p class="muted">Isi nama maksimal 15 guru. Nama guru akan muncul pada pilihan di formulir jurnal.</p>
+   <div class="notice">Perubahan nama guru tidak menghapus jurnal yang sudah tersimpan.</div>
+   <div class="teacher-list" id="teacherInputs"></div>
+   <div class="actions"><button class="btn" id="saveTeachers">💾 Simpan Data Guru</button><button class="btn secondary" id="defaultTeachers">Kosongkan Semua Nama</button></div>
+  </div>
+ </section>
+</main>
+<footer>Jurnal Harian Guru · SD Negeri Tambirejo</footer>
+<script>
+const KEY='jurnal_guru_tambirejo_v1', TKEY='jurnal_guru_tambirejo_teachers_v2';
+const $=id=>document.getElementById(id);
+const defaultTeachers=[
+ 'MOH KHOLIK, S.Pd.SD.',
+ 'HANIK MUSTIKOWATI, S.Pd.SD.',
+ 'FITRIANINGSIH, S.Pd.SD.',
+ 'NOR ROHMAT, S.Pd.',
+ 'DWI NURYANI, S.Pd.',
+ 'MUHAMMAD MIFTAHULLAH, S.Pd.I.',
+ 'KELVIN ADHE NUGROHO',
+ 'HESTI WAHYU ANGGRAENI, S.Pd.',
+ 'DEWANTI NUR AKHIDAH, S.Pd.',
+ 'ITA WULANDARI, S.Pd.',
+ '', '', '', '', ''
+];
+let teachers=JSON.parse(localStorage.getItem(TKEY)||'null')||defaultTeachers;
+let journals=JSON.parse(localStorage.getItem(KEY)||'[]');
+const today=new Date().toISOString().slice(0,10);
+$('date').value=today;
+$('todayLabel').textContent='📅 '+new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function saveData(){localStorage.setItem(KEY,JSON.stringify(journals))}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateFmt(s){if(!s)return '-';return new Date(s+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})}
+function renderTeacherOptions(){
+ const opts=teachers.map((t,i)=>t?`<option value="${safe(t)}">${safe(t)}</option>`:'').join('');
+ $('teacher').innerHTML='<option value="">Pilih nama guru</option>'+opts;
+ $('filterTeacher').innerHTML='<option value="">Semua guru</option>'+opts;
+ $('countTeachers').textContent=teachers.filter(Boolean).length;
+}
+function renderTeacherInputs(){
+ $('teacherInputs').innerHTML=teachers.map((t,i)=>`<div class="teacher"><span class="num">${String(i+1).padStart(2,'0')}.</span><input aria-label="Nama guru ${i+1}" data-index="${i}" value="${safe(t)}" placeholder="Nama guru ${i+1}"></div>`).join('');
+}
+function renderStats(){ $('countAll').textContent=journals.length;$('countToday').textContent=journals.filter(j=>j.date===today).length; }
+function renderRows(){
+ const d=$('filterDate').value, t=$('filterTeacher').value, q=$('filterSearch').value.toLowerCase();
+ const rows=journals.filter(j=>(!d||j.date===d)&&(!t||j.teacher===t)&&(!q||(j.className+' '+j.subject+' '+j.teacher).toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
+ $('journalRows').innerHTML=rows.map((j,i)=>`<tr><td>${i+1}</td><td>${dateFmt(j.date)}</td><td>${safe(j.teacher)}</td><td>${safe(j.className)}<br><b>${safe(j.subject)}</b></td><td>${safe(j.startTime||'-')}–${safe(j.endTime||'-')}</td><td><b>${safe(j.material)}</b><br>${safe(j.activity).slice(0,180)}${j.activity.length>180?'…':''}</td><td class="no-print"><button class="btn secondary small" onclick="editJournal('${j.id}')">Edit</button> <button class="btn danger small" onclick="deleteJournal('${j.id}')">Hapus</button></td></tr>`).join('');
+ $('recordEmpty').style.display=rows.length?'none':'block';
+ renderStats();
+}
+function resetForm(){ $('journalForm').reset();$('editId').value='';$('date').value=today;$('formTitle').textContent='Formulir Jurnal Harian';$('saveBtn').textContent='💾 Simpan Jurnal'; }
+$('journalForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const id=$('editId').value||String(Date.now());
+ const data={id,teacher:$('teacher').value,date:$('date').value,className:$('className').value,subject:$('subject').value.trim(),startTime:$('startTime').value,endTime:$('endTime').value,attendance:$('attendance').value.trim(),material:$('material').value.trim(),activity:$('activity').value.trim(),reflection:$('reflection').value.trim()};
+ if(!data.teacher){alert('Silakan pilih nama guru.');return}
+ const ix=journals.findIndex(j=>j.id===id);if(ix>=0)journals[ix]=data;else journals.push(data);
+ saveData();resetForm();renderRows();alert('Jurnal berhasil disimpan.'); 
+});
+$('resetBtn').addEventListener('click',()=>setTimeout(resetForm,0));
+window.editJournal=id=>{
+ const j=journals.find(x=>x.id===id);if(!j)return;
+ for(const k of ['teacher','date','className','subject','startTime','endTime','attendance','material','activity','reflection'])$(k).value=j[k]||'';
+ $('editId').value=id;$('formTitle').textContent='Edit Jurnal Harian';$('saveBtn').textContent='Perbarui Jurnal';
+ document.querySelector('[data-tab="entry"]').click();window.scrollTo({top:0,behavior:'smooth'});
+};
+window.deleteJournal=id=>{if(confirm('Hapus jurnal ini?')){journals=journals.filter(j=>j.id!==id);saveData();renderRows()}};
+['filterDate','filterTeacher','filterSearch'].forEach(id=>$(id).addEventListener('input',renderRows));
+$('clearFilters').onclick=()=>{$('filterDate').value='';$('filterTeacher').value='';$('filterSearch').value='';renderRows()};
+$('saveTeachers').onclick=()=>{
+ const vals=[...$('teacherInputs').querySelectorAll('input')].map(x=>x.value.trim());
+ if(vals.filter(Boolean).length>15){alert('Maksimal 15 guru.');return}
+ teachers=vals;localStorage.setItem(TKEY,JSON.stringify(teachers));renderTeacherOptions();alert('Data guru berhasil disimpan.');
+};
+$('defaultTeachers').onclick=()=>{if(confirm('Kosongkan semua nama guru?')){teachers=Array(15).fill('');localStorage.setItem(TKEY,JSON.stringify(teachers));renderTeacherInputs();renderTeacherOptions();}};
+$('exportCsv').onclick=()=>{
+ const headers=['Tanggal','Nama Guru','Kelas','Mata Pelajaran','Jam Mulai','Jam Selesai','Kehadiran','Materi/Tujuan','Kegiatan','Refleksi'];
+ const rows=journals.map(j=>[j.date,j.teacher,j.className,j.subject,j.startTime,j.endTime,j.attendance,j.material,j.activity,j.reflection]);
+ const csv=[headers,...rows].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='rekap-jurnal-guru-tambirejo.csv';a.click();URL.revokeObjectURL(url);
+};
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+ ['entry','records','teachers'].forEach(id=>$(id).hidden=id!==b.dataset.tab);
+}));
+renderTeacherOptions();renderTeacherInputs();renderRows();
+</script>
+</body>
+</html>
